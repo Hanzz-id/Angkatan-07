@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angkatan 07 - Portal Kenangan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            flex: 1;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* Memories Grid */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .memory-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .memory-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .memory-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .memory-card:hover .memory-img img {
+            transform: scale(1.05);
+        }
+
+        .memory-content {
+            padding: 15px;
+        }
+
+        .memory-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .memory-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Quotes Grid */
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .quote-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary);
+            position: relative;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .quote-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Upload Form */
+        .upload-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Upload Options */
+        .upload-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .upload-option {
+            padding: 15px 25px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .upload-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-option.active {
+            border-color: var(--secondary);
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .upload-option i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 2rem 0;
+        }
+
+        .login-box {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: modalFade 0.5s;
+        }
+
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .login-header h2 {
+            margin: 0;
+        }
+
+        .login-body {
+            padding: 2rem;
+        }
+
+        .user-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .user-item {
+            background: var(--light);
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-item:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            color: #777;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .memories-grid,
+            .quotes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .upload-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>Angkatan 07</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Beranda</a></li>
+                        <li><a href="#" class="nav-link" data-page="memories">Kenangan</a></li>
+                        <li><a href="#" class="nav-link" data-page="quotes">Kata-Kata</a></li>
+                        <li><a href="#" class="nav-link" data-page="upload">Upload</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">Tentang</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <div class="user-info" id="userInfo" style="display:none;">
+                        <i class="fas fa-user"></i>
+                        <span id="currentUserName"></span>
+                    </div>
+                    <button class="btn btn-outline" id="logoutBtn" style="display:none;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Page -->
+    <section id="login-page" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <h2>Selamat Datang di Portal Angkatan 07</h2>
+                    <p>Silakan pilih nama Anda untuk masuk</p>
+                </div>
+                <div class="login-body">
+                    <div class="user-list" id="userList">
+                        <!-- User list will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Page -->
+    <section id="home-page" class="page">
+        <div class="hero">
+            <div class="container">
+                <h2>Selamat Datang di Portal Angkatan 07</h2>
+                <p>Tempat berbagi kenangan, cerita, dan momen berharga kita bersama. Mari lestarikan persahabatan kita
+                    dengan berbagi momen terindah.</p>
+                <button class="btn btn-primary" id="uploadHeroBtn">Upload Kenangan</button>
+            </div>
+        </div>
+
+        <div class="container main-content">
+            <!-- Recent Memories -->
+            <section>
+                <h2 class="section-title">Kenangan Terbaru</h2>
+                <div class="memories-grid" id="homeMemoriesGrid">
+                    <!-- Memory cards will be dynamically added here -->
+                </div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="#" class="btn btn-outline" id="viewAllMemories"
+                        style="color: var(--primary); border-color: var(--primary);">Lihat Semua Kenangan</a>
+                </div>
+            </section>
+
+            <!-- Recent Quotes -->
+            <section style="margin-top: 4rem;">
+                <h2 class="section-title">Kata-Kata Terbaru</h2>
+                <div class="quotes-grid" id="homeQuotesGrid">
+                    <!-- Quote cards will be dynamically added here -->
+                </div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="#" class="btn btn-outline" id="viewAllQuotes"
+                        style="color: var(--primary); border-color: var(--primary);">Lihat Semua Kata-Kata</a>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Memories Page -->
+    <section id="memories-page" class="page">
+        <div class="container main-content">
+            <h2 class="section-title">Semua Kenangan Angkatan 07</h2>
+            <div class="memories-grid" id="memoriesGrid">
+                <!-- Memory cards will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Quotes Page -->
+    <section id="quotes-page" class="page">
+        <div class="container main-content">
+            <h2 class="section-title">Kata-Kata Angkatan 07</h2>
+            <div class="quotes-grid" id="quotesGrid">
+                <!-- Quote cards will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Page -->
+    <section id="upload-page" class="page">
+        <div class="container main-content">
+            <h2 class="section-title">Bagikan Karya Anda</h2>
+
+            <div class="upload-options">
+                <div class="upload-option active" data-type="memory">
+                    <i class="fas fa-images"></i>
+                    <h3>Upload Kenangan</h3>
+                    <p>Bagikan foto dan cerita kenangan</p>
+                </div>
+                <div class="upload-option" data-type="quote">
+                    <i class="fas fa-quote-right"></i>
+                    <h3>Upload Kata-Kata</h3>
+                    <p>Bagikan kata-kata inspirasional</p>
+                </div>
+            </div>
+
+            <!-- Memory Upload Form -->
+            <div class="upload-section" id="memoryUploadForm">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Upload Kenangan Baru</h3>
+                <form id="memoryForm">
+                    <div class="form-group">
+                        <label for="memoryTitle">Judul Kenangan</label>
+                        <input type="text" id="memoryTitle" class="form-control" placeholder="Masukkan judul kenangan"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memoryText">Deskripsi Kenangan</label>
+                        <textarea id="memoryText" class="form-control" placeholder="Ceritakan kenangan Anda..."
+                            required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="memoryImage">Upload Foto</label>
+                        <input type="file" id="memoryImage" class="form-control" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memoryAuthor">Nama Anda</label>
+                        <input type="text" id="memoryAuthor" class="form-control" placeholder="Masukkan nama Anda"
+                            required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload Kenangan</button>
+                </form>
+            </div>
+
+            <!-- Quote Upload Form -->
+            <div class="upload-section" id="quoteUploadForm" style="display: none;">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Upload Kata-Kata Baru</h3>
+                <form id="quoteForm">
+                    <div class="form-group">
+                        <label for="quoteText">Kata-Kata Inspirasional</label>
+                        <textarea id="quoteText" class="form-control"
+                            placeholder="Tulis kata-kata inspirasional, motivasi, atau kenangan singkat..."
+                            required></textarea>
+                        <small style="color: #777;">Bagikan kata-kata yang menginspirasi atau memiliki makna khusus bagi
+                            Angkatan 07</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="quoteAuthor">Nama Anda</label>
+                        <input type="text" id="quoteAuthor" class="form-control" placeholder="Masukkan nama Anda"
+                            required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload Kata-Kata</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about-page" class="page">
+        <div class="container main-content">
+            <h2 class="section-title">Tentang Angkatan 07</h2>
+            <div class="about-content"
+                style="background: white; padding: 2rem; border-radius: 8px; box-shadow: var(--shadow);">
+                <p style="margin-bottom: 1.5rem;">Angkatan 07 adalah kelompok persahabatan yang terdiri dari 14 anggota
+                    yang telah bersama-sama melalui berbagai momen berharga dalam perjalanan hidup mereka.</p>
+
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Anggota Angkatan 07</h3>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 2rem;">
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">Muadz
+                    </div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">Aldi
+                    </div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">Taqwa
+                    </div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">Alif
+                    </div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">Azka
+                    </div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">Khalil
+                        Hasan</div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">Husain
+                    </div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">Dzul
+                        Qornain</div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">
+                        Muhammad AL</div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">Azzam
+                    </div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">
+                        Muhammad P</div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">
+                        Muhammad Y</div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">
+                        Muhammad R</div>
+                    <div style="background: var(--light); padding: 10px; border-radius: 4px; text-align: center;">Umar
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Visi & Misi</h3>
+                <p>Menjaga dan mempererat tali persahabatan antar anggota Angkatan 07 melalui berbagi kenangan, cerita,
+                    dan pengalaman hidup.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h2>Angkatan 07</h2>
+                </div>
+                <p>Portal Kenangan & Persahabatan</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/hanzz6944"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="https://wa.me/0895368244060"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <p>&copy; 2023 Angkatan 07. Semua Hak Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Allowed users for login
+        const allowedUsers = [
+            "Muadz", "Aldi", "Taqwa", "Alif", "Azka",
+            "Khalil Hasan", "Husain", "Dzul Qornain",
+            "Muhammad AL", "Azzam", "Muhammad P",
+            "Muhammad Y", "Muhammad R", "Umar"
+        ];
+
+        // Sample data
+        let memories = [
+            {
+                id: 1,
+                title: "Wisuda Bersama",
+                text: "Momen bahagia ketika kita semua berhasil menyelesaikan pendidikan dan diwisuda bersama. Perjuangan yang panjang akhirnya terbayar lunas.",
+                image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                author: "Muadz",
+                date: "15 Juni 2023",
+                type: "memory"
+            },
+            {
+                id: 2,
+                title: "Kemah Akhir Tahun",
+                text: "Kemah di pantai yang penuh canda tawa. Api unggun, lagu-lagu, dan cerita-cerita yang tak terlupakan.",
+                image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                author: "Aldi",
+                date: "28 Desember 2022",
+                type: "memory"
+            }
+        ];
+
+        let quotes = [
+            {
+                id: 1,
+                text: "Persahabatan sejati tidak mengenal jarak dan waktu. Meski terpisah, ikatan kita tetap kuat seperti sediakala.",
+                author: "Muadz",
+                date: "10 Juli 2023",
+                type: "quote"
+            },
+            {
+                id: 2,
+                text: "Kenangan indah bersama Angkatan 07 akan selalu menjadi bagian terindah dalam hidupku.",
+                author: "Aldi",
+                date: "5 Mei 2023",
+                type: "quote"
+            },
+            {
+                id: 3,
+                text: "Tidak ada yang lebih berharga daripada persahabatan sejati yang telah kita bangun bersama.",
+                author: "Taqwa",
+                date: "22 Maret 2023",
+                type: "quote"
+            },
+            {
+                id: 4,
+                text: "Kita mungkin berasal dari latar belakang yang berbeda, tetapi persahabatan telah menyatukan kita menjadi keluarga.",
+                author: "Alif",
+                date: "15 Februari 2023",
+                type: "quote"
+            }
+        ];
+
+        // DOM Elements
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const loginPage = document.getElementById('login-page');
+        const homePage = document.getElementById('home-page');
+        const userList = document.getElementById('userList');
+        const userInfo = document.getElementById('userInfo');
+        const currentUserName = document.getElementById('currentUserName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const uploadOptions = document.querySelectorAll('.upload-option');
+        const memoryUploadForm = document.getElementById('memoryUploadForm');
+        const quoteUploadForm = document.getElementById('quoteUploadForm');
+        const memoryForm = document.getElementById('memoryForm');
+        const quoteForm = document.getElementById('quoteForm');
+        const homeMemoriesGrid = document.getElementById('homeMemoriesGrid');
+        const homeQuotesGrid = document.getElementById('homeQuotesGrid');
+        const memoriesGrid = document.getElementById('memoriesGrid');
+        const quotesGrid = document.getElementById('quotesGrid');
+        const uploadHeroBtn = document.getElementById('uploadHeroBtn');
+        const viewAllMemories = document.getElementById('viewAllMemories');
+        const viewAllQuotes = document.getElementById('viewAllQuotes');
+
+        // Current user
+        let currentUser = null;
+
+        // Initialize the page
+        function init() {
+            // Populate user list for login
+            allowedUsers.forEach(user => {
+                const userItem = document.createElement('div');
+                userItem.className = 'user-item';
+                userItem.textContent = user;
+                userItem.addEventListener('click', () => login(user));
+                userList.appendChild(userItem);
+            });
+
+            // Display initial data
+            displayMemories(memories, homeMemoriesGrid, 2);
+            displayMemories(memories, memoriesGrid);
+            displayQuotes(quotes, homeQuotesGrid, 4);
+            displayQuotes(quotes, quotesGrid);
+
+            // Setup upload options
+            uploadOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    uploadOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+
+                    const type = option.getAttribute('data-type');
+                    if (type === 'memory') {
+                        memoryUploadForm.style.display = 'block';
+                        quoteUploadForm.style.display = 'none';
+                    } else {
+                        memoryUploadForm.style.display = 'none';
+                        quoteUploadForm.style.display = 'block';
+                    }
+                });
+            });
+
+            // Setup form submissions
+            memoryForm.addEventListener('submit', handleMemorySubmit);
+            quoteForm.addEventListener('submit', handleQuoteSubmit);
+
+            // Setup navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page') + '-page';
+                    showPage(pageId);
+
+                    // Update active nav link
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // Setup logout
+            logoutBtn.addEventListener('click', logout);
+
+            // Setup upload hero button
+            uploadHeroBtn.addEventListener('click', () => {
+                showPage('upload-page');
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                document.querySelector('[data-page="upload"]').classList.add('active');
+            });
+
+            // Setup view all buttons
+            viewAllMemories.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('memories-page');
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                document.querySelector('[data-page="memories"]').classList.add('active');
+            });
+
+            viewAllQuotes.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('quotes-page');
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                document.querySelector('[data-page="quotes"]').classList.add('active');
+            });
+        }
+
+        // Login function
+        function login(user) {
+            currentUser = user;
+            currentUserName.textContent = user;
+            showPage('home-page');
+            userInfo.style.display = 'flex';
+            logoutBtn.style.display = 'block';
+
+            // Update active nav link
+            navLinks.forEach(nav => nav.classList.remove('active'));
+            document.querySelector('[data-page="home"]').classList.add('active');
+
+            // Pre-fill author names in forms
+            document.getElementById('memoryAuthor').value = user;
+            document.getElementById('quoteAuthor').value = user;
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            showPage('login-page');
+            userInfo.style.display = 'none';
+            logoutBtn.style.display = 'none';
+        }
+
+        // Show specific page
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Display memories
+        function displayMemories(memoriesArray, container, limit = null) {
+            container.innerHTML = '';
+
+            if (memoriesArray.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-images"></i>
+                        <h3>Belum Ada Kenangan</h3>
+                        <p>Jadilah yang pertama membagikan kenangan Anda!</p>
+                        <button class="btn btn-primary" id="uploadFromEmptyMemories">Upload Kenangan Pertama</button>
+                    </div>
+                `;
+
+                document.getElementById('uploadFromEmptyMemories').addEventListener('click', () => {
+                    showPage('upload-page');
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    document.querySelector('[data-page="upload"]').classList.add('active');
+                });
+
+                return;
+            }
+
+            const memoriesToShow = limit ? memoriesArray.slice(0, limit) : memoriesArray;
+
+            memoriesToShow.forEach(memory => {
+                const memoryCard = document.createElement('div');
+                memoryCard.className = 'memory-card';
+                memoryCard.innerHTML = `
+                    <div class="memory-img">
+                        <img src="${memory.image}" alt="${memory.title}">
+                    </div>
+                    <div class="memory-content">
+                        <h3>${memory.title}</h3>
+                        <p>${memory.text}</p>
+                        <div class="memory-meta">
+                            <span>Oleh: ${memory.author}</span>
+                            <span>${memory.date}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(memoryCard);
+            });
+        }
+
+        // Display quotes
+        function displayQuotes(quotesArray, container, limit = null) {
+            container.innerHTML = '';
+
+            if (quotesArray.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-quote-right"></i>
+                        <h3>Belum Ada Kata-Kata</h3>
+                        <p>Jadilah yang pertama membagikan kata-kata inspirasional!</p>
+                        <button class="btn btn-primary" id="uploadFromEmptyQuotes">Upload Kata-Kata Pertama</button>
+                    </div>
+                `;
+
+                document.getElementById('uploadFromEmptyQuotes').addEventListener('click', () => {
+                    showPage('upload-page');
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    document.querySelector('[data-page="upload"]').classList.add('active');
+
+                    // Switch to quote upload form
+                    uploadOptions.forEach(opt => opt.classList.remove('active'));
+                    document.querySelector('[data-type="quote"]').classList.add('active');
+                    memoryUploadForm.style.display = 'none';
+                    quoteUploadForm.style.display = 'block';
+                });
+
+                return;
+            }
+
+            const quotesToShow = limit ? quotesArray.slice(0, limit) : quotesArray;
+
+            quotesToShow.forEach(quote => {
+                const quoteCard = document.createElement('div');
+                quoteCard.className = 'quote-card';
+                quoteCard.innerHTML = `
+                    <div class="quote-text">"${quote.text}"</div>
+                    <div class="quote-author">- ${quote.author}</div>
+                    <div class="memory-meta">
+                        <span>${quote.date}</span>
+                    </div>
+                `;
+                container.appendChild(quoteCard);
+            });
+        }
+
+        // Handle memory form submission
+        function handleMemorySubmit(e) {
+            e.preventDefault();
+
+            if (!currentUser) {
+                alert('Silakan login terlebih dahulu!');
+                showPage('login-page');
+                return;
+            }
+
+            const title = document.getElementById('memoryTitle').value;
+            const text = document.getElementById('memoryText').value;
+            const author = document.getElementById('memoryAuthor').value;
+            const imageInput = document.getElementById('memoryImage');
+
+            if (!title || !text) {
+                alert('Judul dan deskripsi kenangan harus diisi!');
+                return;
+            }
+
+            // Create a new memory object
+            const newMemory = {
+                id: Date.now(),
+                title,
+                text,
+                author,
+                date: new Date().toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }),
+                type: 'memory'
+            };
+
+            // Handle image upload
+            if (imageInput.files && imageInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    newMemory.image = e.target.result;
+                    // Add to memories and update display
+                    memories.unshift(newMemory);
+                    displayMemories(memories, homeMemoriesGrid, 2);
+                    displayMemories(memories, memoriesGrid);
+                    // Reset form
+                    memoryForm.reset();
+                    document.getElementById('memoryAuthor').value = currentUser;
+                    alert('Kenangan berhasil diupload!');
+                };
+                reader.readAsDataURL(imageInput.files[0]);
+            } else {
+                // Use default image if no image uploaded
+                newMemory.image = 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1469&q=80';
+                // Add to memories and update display
+                memories.unshift(newMemory);
+                displayMemories(memories, homeMemoriesGrid, 2);
+                displayMemories(memories, memoriesGrid);
+                // Reset form
+                memoryForm.reset();
+                document.getElementById('memoryAuthor').value = currentUser;
+                alert('Kenangan berhasil diupload!');
+            }
+        }
+
+        // Handle quote form submission
+        function handleQuoteSubmit(e) {
+            e.preventDefault();
+
+            if (!currentUser) {
+                alert('Silakan login terlebih dahulu!');
+                showPage('login-page');
+                return;
+            }
+
+            const text = document.getElementById('quoteText').value;
+            const author = document.getElementById('quoteAuthor').value;
+
+            if (!text) {
+                alert('Kata-kata harus diisi!');
+                return;
+            }
+
+            const newQuote = {
+                id: Date.now(),
+                text,
+                author,
+                date: new Date().toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }),
+                type: 'quote'
+            };
+
+            // Add to quotes and update display
+            quotes.unshift(newQuote);
+            displayQuotes(quotes, homeQuotesGrid, 4);
+            displayQuotes(quotes, quotesGrid);
+            // Reset form
+            quoteForm.reset();
+            document.getElementById('quoteAuthor').value = currentUser;
+            alert('Kata-kata berhasil diupload!');
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>
