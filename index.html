@@ -482,6 +482,17 @@
             margin-bottom: 1.5rem;
         }
 
+        /* Success Message */
+        .success-message {
+            background: var(--success);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .header-content {
@@ -572,6 +583,11 @@
         </div>
 
         <div class="container main-content">
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Data berhasil disimpan!
+            </div>
+
             <!-- Recent Memories -->
             <section>
                 <h2 class="section-title">Kenangan Terbaru</h2>
@@ -622,6 +638,11 @@
     <section id="upload-page" class="page">
         <div class="container main-content">
             <h2 class="section-title">Bagikan Karya Anda</h2>
+
+            <!-- Success Message -->
+            <div class="success-message" id="uploadSuccessMessage">
+                <i class="fas fa-check-circle"></i> Konten berhasil diupload dan disimpan!
+            </div>
 
             <div class="upload-options">
                 <div class="upload-option active" data-type="memory">
@@ -731,6 +752,25 @@
                 <h3 style="color: var(--primary); margin-bottom: 1rem;">Visi & Misi</h3>
                 <p>Menjaga dan mempererat tali persahabatan antar anggota Angkatan 07 melalui berbagi kenangan, cerita,
                     dan pengalaman hidup.</p>
+
+                <h3 style="color: var(--primary); margin-bottom: 1rem; margin-top: 2rem;">Statistik</h3>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 1rem;">
+                    <div style="background: var(--light); padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary);" id="totalMemories">0
+                        </div>
+                        <div>Total Kenangan</div>
+                    </div>
+                    <div style="background: var(--light); padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary);" id="totalQuotes">0</div>
+                        <div>Total Kata-Kata</div>
+                    </div>
+                    <div style="background: var(--light); padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary);" id="totalMembers">14
+                        </div>
+                        <div>Total Anggota</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -746,9 +786,9 @@
                 <p>Portal Kenangan & Persahabatan</p>
                 <div class="social-links">
                     <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/hanzz6944"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
                     <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="https://wa.me/0895368244060"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
                 </div>
                 <p>&copy; 2023 Angkatan 07. Semua Hak Dilindungi.</p>
             </div>
@@ -764,58 +804,91 @@
             "Muhammad Y", "Muhammad R", "Umar"
         ];
 
-        // Sample data
-        let memories = [
-            {
-                id: 1,
-                title: "Wisuda Bersama",
-                text: "Momen bahagia ketika kita semua berhasil menyelesaikan pendidikan dan diwisuda bersama. Perjuangan yang panjang akhirnya terbayar lunas.",
-                image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
-                author: "Muadz",
-                date: "15 Juni 2023",
-                type: "memory"
-            },
-            {
-                id: 2,
-                title: "Kemah Akhir Tahun",
-                text: "Kemah di pantai yang penuh canda tawa. Api unggun, lagu-lagu, dan cerita-cerita yang tak terlupakan.",
-                image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
-                author: "Aldi",
-                date: "28 Desember 2022",
-                type: "memory"
-            }
-        ];
+        // Data storage keys
+        const MEMORIES_KEY = 'angkatan07_memories';
+        const QUOTES_KEY = 'angkatan07_quotes';
 
-        let quotes = [
-            {
-                id: 1,
-                text: "Persahabatan sejati tidak mengenal jarak dan waktu. Meski terpisah, ikatan kita tetap kuat seperti sediakala.",
-                author: "Muadz",
-                date: "10 Juli 2023",
-                type: "quote"
-            },
-            {
-                id: 2,
-                text: "Kenangan indah bersama Angkatan 07 akan selalu menjadi bagian terindah dalam hidupku.",
-                author: "Aldi",
-                date: "5 Mei 2023",
-                type: "quote"
-            },
-            {
-                id: 3,
-                text: "Tidak ada yang lebih berharga daripada persahabatan sejati yang telah kita bangun bersama.",
-                author: "Taqwa",
-                date: "22 Maret 2023",
-                type: "quote"
-            },
-            {
-                id: 4,
-                text: "Kita mungkin berasal dari latar belakang yang berbeda, tetapi persahabatan telah menyatukan kita menjadi keluarga.",
-                author: "Alif",
-                date: "15 Februari 2023",
-                type: "quote"
+        // Load data from localStorage or use sample data
+        function loadMemories() {
+            const stored = localStorage.getItem(MEMORIES_KEY);
+            if (stored) {
+                return JSON.parse(stored);
+            } else {
+                // Sample data for first time users
+                return [
+                    {
+                        id: 1,
+                        title: "Wisuda Bersama",
+                        text: "Momen bahagia ketika kita semua berhasil menyelesaikan pendidikan dan diwisuda bersama. Perjuangan yang panjang akhirnya terbayar lunas.",
+                        image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                        author: "Muadz",
+                        date: "15 Juni 2023",
+                        type: "memory"
+                    },
+                    {
+                        id: 2,
+                        title: "Kemah Akhir Tahun",
+                        text: "Kemah di pantai yang penuh canda tawa. Api unggun, lagu-lagu, dan cerita-cerita yang tak terlupakan.",
+                        image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                        author: "Aldi",
+                        date: "28 Desember 2022",
+                        type: "memory"
+                    }
+                ];
             }
-        ];
+        }
+
+        function loadQuotes() {
+            const stored = localStorage.getItem(QUOTES_KEY);
+            if (stored) {
+                return JSON.parse(stored);
+            } else {
+                // Sample data for first time users
+                return [
+                    {
+                        id: 1,
+                        text: "Persahabatan sejati tidak mengenal jarak dan waktu. Meski terpisah, ikatan kita tetap kuat seperti sediakala.",
+                        author: "Muadz",
+                        date: "10 Juli 2023",
+                        type: "quote"
+                    },
+                    {
+                        id: 2,
+                        text: "Kenangan indah bersama Angkatan 07 akan selalu menjadi bagian terindah dalam hidupku.",
+                        author: "Aldi",
+                        date: "5 Mei 2023",
+                        type: "quote"
+                    },
+                    {
+                        id: 3,
+                        text: "Tidak ada yang lebih berharga daripada persahabatan sejati yang telah kita bangun bersama.",
+                        author: "Taqwa",
+                        date: "22 Maret 2023",
+                        type: "quote"
+                    },
+                    {
+                        id: 4,
+                        text: "Kita mungkin berasal dari latar belakang yang berbeda, tetapi persahabatan telah menyatukan kita menjadi keluarga.",
+                        author: "Alif",
+                        date: "15 Februari 2023",
+                        type: "quote"
+                    }
+                ];
+            }
+        }
+
+        // Save data to localStorage
+        function saveMemories(memoriesArray) {
+            localStorage.setItem(MEMORIES_KEY, JSON.stringify(memoriesArray));
+        }
+
+        function saveQuotes(quotesArray) {
+            localStorage.setItem(QUOTES_KEY, JSON.stringify(quotesArray));
+        }
+
+        // Initialize data
+        let memories = loadMemories();
+        let quotes = loadQuotes();
 
         // DOM Elements
         const pages = document.querySelectorAll('.page');
@@ -838,6 +911,10 @@
         const uploadHeroBtn = document.getElementById('uploadHeroBtn');
         const viewAllMemories = document.getElementById('viewAllMemories');
         const viewAllQuotes = document.getElementById('viewAllQuotes');
+        const successMessage = document.getElementById('successMessage');
+        const uploadSuccessMessage = document.getElementById('uploadSuccessMessage');
+        const totalMemories = document.getElementById('totalMemories');
+        const totalQuotes = document.getElementById('totalQuotes');
 
         // Current user
         let currentUser = null;
@@ -858,6 +935,7 @@
             displayMemories(memories, memoriesGrid);
             displayQuotes(quotes, homeQuotesGrid, 4);
             displayQuotes(quotes, quotesGrid);
+            updateStatistics();
 
             // Setup upload options
             uploadOptions.forEach(option => {
@@ -917,6 +995,26 @@
                 navLinks.forEach(nav => nav.classList.remove('active'));
                 document.querySelector('[data-page="quotes"]').classList.add('active');
             });
+
+            // Check if user was previously logged in
+            const savedUser = localStorage.getItem('angkatan07_currentUser');
+            if (savedUser && allowedUsers.includes(savedUser)) {
+                login(savedUser);
+            }
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            totalMemories.textContent = memories.length;
+            totalQuotes.textContent = quotes.length;
+        }
+
+        // Show success message
+        function showSuccessMessage(element) {
+            element.style.display = 'block';
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 3000);
         }
 
         // Login function
@@ -926,6 +1024,9 @@
             showPage('home-page');
             userInfo.style.display = 'flex';
             logoutBtn.style.display = 'block';
+
+            // Save user to localStorage
+            localStorage.setItem('angkatan07_currentUser', user);
 
             // Update active nav link
             navLinks.forEach(nav => nav.classList.remove('active'));
@@ -942,6 +1043,9 @@
             showPage('login-page');
             userInfo.style.display = 'none';
             logoutBtn.style.display = 'none';
+
+            // Remove user from localStorage
+            localStorage.removeItem('angkatan07_currentUser');
         }
 
         // Show specific page
@@ -1083,12 +1187,15 @@
                     newMemory.image = e.target.result;
                     // Add to memories and update display
                     memories.unshift(newMemory);
+                    saveMemories(memories);
                     displayMemories(memories, homeMemoriesGrid, 2);
                     displayMemories(memories, memoriesGrid);
+                    updateStatistics();
                     // Reset form
                     memoryForm.reset();
                     document.getElementById('memoryAuthor').value = currentUser;
-                    alert('Kenangan berhasil diupload!');
+                    showSuccessMessage(uploadSuccessMessage);
+                    showSuccessMessage(successMessage);
                 };
                 reader.readAsDataURL(imageInput.files[0]);
             } else {
@@ -1096,12 +1203,15 @@
                 newMemory.image = 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1469&q=80';
                 // Add to memories and update display
                 memories.unshift(newMemory);
+                saveMemories(memories);
                 displayMemories(memories, homeMemoriesGrid, 2);
                 displayMemories(memories, memoriesGrid);
+                updateStatistics();
                 // Reset form
                 memoryForm.reset();
                 document.getElementById('memoryAuthor').value = currentUser;
-                alert('Kenangan berhasil diupload!');
+                showSuccessMessage(uploadSuccessMessage);
+                showSuccessMessage(successMessage);
             }
         }
 
@@ -1137,12 +1247,15 @@
 
             // Add to quotes and update display
             quotes.unshift(newQuote);
+            saveQuotes(quotes);
             displayQuotes(quotes, homeQuotesGrid, 4);
             displayQuotes(quotes, quotesGrid);
+            updateStatistics();
             // Reset form
             quoteForm.reset();
             document.getElementById('quoteAuthor').value = currentUser;
-            alert('Kata-kata berhasil diupload!');
+            showSuccessMessage(uploadSuccessMessage);
+            showSuccessMessage(successMessage);
         }
 
         // Initialize the application
